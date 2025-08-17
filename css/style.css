@@ -1,0 +1,162 @@
+/* colors  */
+:root {
+  /* primary ranglar */
+  --Moderate-violet: hsl(263, 55%, 52%);
+  --lite-violet: hsl(263, 100%, 66%); /* img circle border uchun */
+
+  --Very-dark-grayish-blue: hsl(217, 19%, 35%);
+  --Very-dark-blackish-blue: hsl(219, 29%, 14%);
+  --White: hsl(0, 0%, 100%);
+
+  /* neutral ranglar */
+  --Light-gray: hsl(0, 0%, 81%);
+  --Light-grayish-blue: hsl(210, 46%, 95%);
+}
+
+/* font weights 500 and 600 */
+body {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  min-height: 100vh;
+  background-color: var(--Light-grayish-blue);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* card style  */
+.card {
+  /* width: 500px; */
+  border-radius: 10px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.photo img {
+  width: 40px;
+  border-radius: 50px;
+}
+.img-border {
+  border: 3px solid var(--lite-violet);
+}
+
+.name {
+  font-size: 15px;
+  color: white;
+  font-weight: 500;
+}
+.designation {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  font-weight: 500;
+}
+.text-1 {
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+}
+.text-2 {
+  font-weight: 500;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* card style ends  */
+
+/* select the cards  */
+.card-1 {
+  grid-area: card-1;
+  background-color: var(--Moderate-violet);
+  background-image: url(./images/bg-pattern-quotation.svg);
+  background-repeat: no-repeat;
+  background-position: top 0px right 15%;
+}
+.card-2 {
+  grid-area: card-2;
+  background-color: var(--Very-dark-grayish-blue);
+}
+.card-3 {
+  grid-area: card-3;
+  background-color: var(--White);
+}
+
+/* for white background cards */
+.white-bg.card {
+  box-shadow: 5px 5px 30px 5px rgba(0, 0, 0, 0.15);
+}
+.white-bg.card .name {
+  color: var(--Very-dark-blackish-blue);
+}
+.white-bg.card .designation {
+  color: hsla(217, 30%, 14%, 0.5);
+}
+.white-bg.card .text-1 {
+  color: var(--Very-dark-blackish-blue);
+}
+
+.white-bg.card .text-2 {
+  color: hsla(217, 30%, 14%, 0.75);
+}
+
+.card-4 {
+  grid-area: card-4;
+  background-color: var(--White);
+}
+.card-5 {
+  grid-area: card-5;
+  background-color: var(--Very-dark-blackish-blue);
+}
+
+.card-container {
+  margin: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 250px);
+  grid-template-rows: repeat(2, fit-content);
+  gap: 20px;
+  grid-template-areas:
+    "card-1     card-1      card-2      card-3   "
+    "card-4     card-5      card-5      card-3  ";
+}
+
+/* responsive */
+@media only screen and (max-width: 1080px) {
+  .card-container {
+    grid-template-columns: repeat(3, 250px);
+    grid-template-rows: repeat(3, fit-content);
+    grid-template-areas:
+      "card-1     card-1      card-3"
+      "card-2     card-4      card-3"
+      "card-5     card-5      card-5";
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .card-container {
+    grid-template-columns: repeat(2, 250px);
+    grid-template-rows: repeat(4, fit-content);
+    grid-template-areas:
+      "card-1     card-1 "
+      "card-2     card-3 "
+      "card-4     card-3 "
+      "card-5     card-5 ";
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .card-container {
+    grid-template-columns: repeat(1, 300px);
+    grid-template-rows: repeat(5, fit-content);
+    grid-template-areas:
+      "card-1"
+      "card-2"
+      "card-4"
+      "card-5"
+      "card-3";
+  }
+}
